@@ -1,0 +1,53 @@
+services:
+  mongo:
+    image: mongo:8
+    container_name: mongo-pos
+    ports:
+      - "27017:27017"
+    environment:
+      - MONGO_INITDB_DATABASE=pos_db
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=adminpassword
+    volumes:
+      - mongo_data:/data/db
+      - ./db/init-mongo.js:/docker-entrypoint-initdb.d/init-mongo.js:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  backend-pos:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: backend-pos
+    ports:
+      - "4000:4000"
+    environment:
+      - NODE_ENV=production
+      - PORT=4000
+      - MONGO_URI=mongodb://admin:adminpassword@mongo:27017/pos_db?authSource=admin
+    depends_on:
+      mongo:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend-pos:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: frontend-pos
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - API_URL=http://backend-pos:4000
+    depends_on:
+      backend-pos:
+        condition: service_started
+    restart: unless-stopped
+
+volumes:
+  mongo_data:
