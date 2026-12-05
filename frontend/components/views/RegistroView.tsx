@@ -41,7 +41,7 @@ export function RegistroView({ ventas }: RegistroViewProps) {
     return ventas.filter(
       (venta) =>
         venta.nombreCliente.toLowerCase().includes(search) ||
-        venta.idVenta.toString().includes(search),
+        venta.fecha.toString().includes(search),
     );
   }, [ventas, busqueda]);
 
@@ -79,7 +79,7 @@ export function RegistroView({ ventas }: RegistroViewProps) {
         <div className="mb-4 flex items-center gap-4">
           <Input
             type="search"
-            placeholder="Buscar producto..."
+            placeholder="Buscar por fecha o cliente..."
             value={busqueda}
             onChange={(e) => setBusqueda(e.target.value)}
           />

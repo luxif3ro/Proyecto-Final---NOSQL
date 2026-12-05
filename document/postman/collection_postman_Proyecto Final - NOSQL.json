@@ -1,0 +1,230 @@
+{
+    "info": {
+        "_postman_id": "c554be47-f7d0-42c2-bc65-7b8bc9ab42d7",
+        "name": "Proyecto Final - NOSQL",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+        "description": ""
+    },
+    "item": [
+        {
+            "name": "PRODUCTOS",
+            "item": [
+                {
+                    "name": "Productos",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "http://localhost:4000/api/productos",
+                            "path": [
+                                "api",
+                                "productos"
+                            ],
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "4000"
+                        }
+                    }
+                },
+                {
+                    "name": "Productos",
+                    "request": {
+                        "method": "POST",
+                        "url": {
+                            "raw": "http://localhost:4000/api/productos",
+                            "path": [
+                                "api",
+                                "productos"
+                            ],
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "4000"
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            },
+                            "raw": "{\r\n  \"nombreProducto\": \"jitomate\",\r\n  \"costo\": 20,\r\n  \"precioUnitario\": 25,\r\n  \"precioPieza\": 0,\r\n  \"precioPaquete\": 0,\r\n  \"activo\": true,\r\n  \"idProveedor\": 1\r\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "por nombre",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "http://localhost:4000/api/productos/buscar?nombre=Refresco Cola 600ml",
+                            "query": [
+                                {
+                                    "key": "nombre",
+                                    "value": "Refresco Cola 600ml"
+                                }
+                            ],
+                            "variable": [],
+                            "path": [
+                                "api",
+                                "productos",
+                                "buscar"
+                            ],
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "4000"
+                        }
+                    }
+                },
+                {
+                    "name": "Productos",
+                    "request": {
+                        "method": "PATCH",
+                        "url": {
+                            "raw": "http://localhost:4000/api/productos/5",
+                            "path": [
+                                "api",
+                                "productos",
+                                "5"
+                            ],
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "4000"
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            },
+                            "raw": "{\r\n  \"nombreProducto\": \"Banana\",\r\n  \"costo\": 18,\r\n  \"precioUnitario\": 23,\r\n  \"precioPieza\": 0,\r\n  \"precioPaquete\": 0,\r\n  \"activo\": true,\r\n  \"idProveedor\": 1\r\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Productos",
+                    "request": {
+                        "method": "DELETE",
+                        "url": {
+                            "raw": "http://localhost:4000/api/productos/6",
+                            "path": [
+                                "api",
+                                "productos",
+                                "6"
+                            ],
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "4000"
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            },
+                            "raw": "{\n  \"nombreProducto\": \"Banana\",\n  \"costo\": 18,\n  \"precioUnitario\": 23,\n  \"precioPieza\": 0,\n  \"precioPaquete\": 0,\n  \"activo\": true,\n  \"idProveedor\": 1\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "un solo producto",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "http://localhost:4000/api/productos/5",
+                            "path": [
+                                "api",
+                                "productos",
+                                "5"
+                            ],
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "4000"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "VENTAS",
+            "item": [
+                {
+                    "name": "Ventas",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "http://localhost:4000/api/ventas",
+                            "path": [
+                                "api",
+                                "ventas"
+                            ],
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "4000"
+                        }
+                    }
+                },
+                {
+                    "name": "Ventas",
+                    "request": {
+                        "method": "POST",
+                        "url": {
+                            "raw": "http://localhost:4000/api/ventas",
+                            "path": [
+                                "api",
+                                "ventas"
+                            ],
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "4000"
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            },
+                            "raw": "{\n        \"idCliente\": 1,\n        \"idEmpleado\": 1,\n        \"idSucursal\": 1,\n        \"productos\": [{\n          \"idProducto\": 1,\n          \"cantidad\": 1\n        }]\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Ventas",
+                    "request": {
+                        "method": "DELETE",
+                        "url": {
+                            "raw": "http://localhost:4000/api/ventas/5",
+                            "path": [
+                                "api",
+                                "ventas",
+                                "5"
+                            ],
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "4000"
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}
